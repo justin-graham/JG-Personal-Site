@@ -1,202 +1,159 @@
+/* The collage is sized in cqw, percent of its width, so each layout from lib/collage.ts scales with the screen. */
 .section {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 80px 24px;
+  padding: 64px 16px 96px;
+  container-type: inline-size;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  grid-auto-flow: dense;
-}
-
-.tile {
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: #fff;
+.collage {
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: calc(var(--h-phone) * 1cqw);
 }
 
-.tile:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.tile:focus-within {
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
-}
-
-.spotifyTile {
-  grid-column: span 2;
-  background: #121212;
-  border-color: #121212;
-  padding: 14px;
-}
-
-.spotifyFrame {
-  border: 0;
-  border-radius: 12px;
-  display: block;
-}
-
-.spotifyLink {
+.item {
   position: absolute;
-  top: 22px;
-  right: 22px;
-  z-index: 2;
-  font-family: var(--font-inter);
-  font-size: 12px;
-  line-height: 1;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  padding: 7px 10px;
-  backdrop-filter: blur(4px);
+  left: calc(var(--x-phone) * 1%);
+  top: calc(var(--y-phone) * 1cqw);
+  width: calc(var(--w-phone) * 1%);
+  --a: var(--a-phone);
+  --r: var(--r-phone);
 }
 
-.spotifyLink:focus-visible,
-.projectTile:focus-visible,
-.linkTile:focus-visible {
-  outline: 2px solid #007aff;
-  outline-offset: 3px;
-}
-
-.projectTile {
-  display: block;
-  aspect-ratio: 4 / 5;
-  background: #121412;
-  color: #fff;
-}
-
-.projectTile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(18, 20, 18, 0.02) 20%, rgba(18, 20, 18, 0.36) 56%, rgba(18, 20, 18, 0.88) 100%);
-  pointer-events: none;
-}
-
-.projectImage {
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.projectTile:hover .projectImage {
-  transform: scale(1.03);
-}
-
-.projectOverlay {
-  position: absolute;
-  inset: auto 0 0;
+.item:focus-within {
   z-index: 1;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
-.projectKicker,
-.projectAction {
-  font-family: var(--font-inter);
-  font-size: 12px;
-  line-height: 1.2;
+@media (hover: hover) {
+  .item:hover {
+    z-index: 1;
+  }
 }
 
-.projectKicker {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.projectTitle {
-  font-family: var(--font-lora);
-  font-size: 27px;
-  line-height: 1.05;
-  font-weight: 600;
-}
-
-.projectDescription {
-  font-family: var(--font-inter);
-  font-size: 13px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.projectAction {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.linkTile {
-  aspect-ratio: 4 / 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
-  background: #f3f1ea;
-  border-color: #e6e2d8;
-  color: var(--color-text);
-}
-
-.linkSource {
-  align-self: flex-start;
-  max-width: 100%;
-  font-family: var(--font-inter);
-  font-size: 12px;
-  line-height: 1.2;
-  color: var(--color-text);
-  border: 1px solid rgba(26, 26, 26, 0.22);
-  border-radius: 999px;
-  padding: 6px 9px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.linkArt {
-  flex: 1;
-  min-height: 0;
+.thing {
+  display: block;
   width: 100%;
-  object-fit: contain;
-  transition: transform 0.35s ease;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
 }
 
-.linkTile:hover .linkArt {
-  transform: scale(1.03);
+.thing:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
-.linkTitle {
-  font-family: var(--font-lora);
-  font-size: 27px;
-  line-height: 1.08;
-  font-weight: 600;
+.art {
+  display: block;
+  width: calc(var(--a) * 1%);
+  height: auto;
+  margin: 0 auto;
+  rotate: calc(var(--r) * 1deg);
+  transition: rotate 0.3s ease, scale 0.3s ease;
 }
 
-@media (max-width: 1100px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .spotifyTile {
-    grid-column: 1 / -1;
+/* Only where there's a pointer to hover with: after a tap on a phone, :hover would stick. */
+@media (hover: hover) {
+  .thing:hover .art {
+    rotate: 0deg;
+    scale: 1.06;
   }
 }
 
-@media (max-width: 700px) {
-  .section {
-    padding: 64px 20px;
+.thing:focus-visible .art {
+  rotate: 0deg;
+  scale: 1.06;
+}
+
+/* Sizes come from CAPTION in TilesSection.tsx; lib/collage.ts leaves room for text this size. */
+.caption {
+  display: block;
+  margin-top: var(--caption-gap);
+  font-family: var(--font-inter);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+}
+
+.title {
+  display: block;
+  color: var(--color-text);
+}
+
+/* Darker than --color-muted so text this small stays readable (4.9:1 on the page background). */
+.author {
+  display: block;
+  color: #6e6e6e;
+}
+
+@container (min-width: 600px) {
+  .collage {
+    height: calc(var(--h-tablet) * 1cqw);
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .item {
+    left: calc(var(--x-tablet) * 1%);
+    top: calc(var(--y-tablet) * 1cqw);
+    width: calc(var(--w-tablet) * 1%);
+    --a: var(--a-tablet);
+    --r: var(--r-tablet);
+  }
+}
+
+@container (min-width: 1000px) {
+  .collage {
+    height: calc(var(--h-desktop) * 1cqw);
   }
 
-  .spotifyTile {
-    grid-column: span 1;
+  .item {
+    left: calc(var(--x-desktop) * 1%);
+    top: calc(var(--y-desktop) * 1cqw);
+    width: calc(var(--w-desktop) * 1%);
+    --a: var(--a-desktop);
+    --r: var(--r-desktop);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art {
+    transition: none;
+  }
+}
+
+.player {
+  margin: auto;
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #121212;
+  overflow: auto;
+}
+
+.player::backdrop {
+  background: rgba(26, 26, 26, 0.45);
+}
+
+.close {
+  display: block;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Shorter than Spotify's 352px when the screen is, e.g. a phone held sideways. */
+.embed {
+  display: block;
+  width: 100%;
+  height: min(352px, calc(100dvh - 90px));
+  border: 0;
 }

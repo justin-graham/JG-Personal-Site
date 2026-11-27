@@ -15,32 +15,49 @@ export interface LinkItem {
 interface BaseTile {
   id: string
   url: string
+  title: string
+  // Who wrote or made it, shown under the title.
+  author: string
 }
 
 export interface SpotifyTile extends BaseTile {
   kind: 'spotify'
-  embedSrc: string
-  title: string
-}
-
-export interface ProjectTile extends BaseTile {
-  kind: 'project'
-  title: string
-  kicker: string
-  description: string
-  imageSrc: string
-  imageAlt: string
-  cta: string
+  // Playlist cover, shown on the iPod's screen.
+  cover: string
 }
 
 export interface LinkTile extends BaseTile {
   kind: 'link'
-  title: string
-  source: string
-  previewSrc?: string
+  // Cut-out picture of a thing: a transparent AVIF or PNG, or an SVG, in public/.
+  art: string
 }
 
-export type TileItem = SpotifyTile | ProjectTile | LinkTile
+export type TileItem = SpotifyTile | LinkTile
+
+export type Screen = 'phone' | 'tablet' | 'desktop'
+
+// Position in percent of the collage's width: x, y and width w. The picture is a percent of the item's
+// width, centered over its caption; tilt r is in degrees.
+export interface Placement {
+  x: number
+  y: number
+  w: number
+  a: number
+  r: number
+}
+
+export interface CollageItem {
+  tile: TileItem
+  // Size of the picture, in px for an AVIF or PNG and in viewBox units for an SVG.
+  width: number
+  height: number
+  place: Record<Screen, Placement>
+}
+
+export interface CollageLayout {
+  height: Record<Screen, number>
+  items: CollageItem[]
+}
 
 export interface MenuItem {
   label?: string

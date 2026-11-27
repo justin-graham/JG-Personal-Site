@@ -8,8 +8,12 @@ import GlobalHeader from '@/components/GlobalHeader'
 import bioVariants from '@/content/bio-variants.json'
 import links from '@/content/links.json'
 import tiles from '@/content/tiles'
+import { layoutCollage } from '@/lib/collage'
+import type { CollageLayout } from '@/lib/types'
 
-export default function Home() {
+export const getStaticProps = () => ({ props: { collage: layoutCollage(tiles) } })
+
+export default function Home({ collage }: { collage: CollageLayout }) {
   return (
     <>
       <Head>
@@ -25,7 +29,7 @@ export default function Home() {
         <HeroSection />
         <BioSection variants={bioVariants} />
         <LinkList items={links} />
-        <TilesSection tiles={tiles} />
+        <TilesSection layout={collage} />
       </main>
       <footer
         style={{
