@@ -6,10 +6,25 @@ interface BioSliderProps {
   variants: BioVariant[]
 }
 
+function BioText({ text, link }: BioVariant) {
+  const at = link ? text.indexOf(link.text) : -1
+  if (!link || at === -1) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, at)}
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+        {link.text}
+      </a>
+      {text.slice(at + link.text.length)}
+    </>
+  )
+}
+
 export default function BioSlider({ variants }: BioSliderProps) {
-  const [index, setIndex] = useState(4)
+  // Start on the last variant, "Professional Justin".
+  const [index, setIndex] = useState(variants.length - 1)
   const [fading, setFading] = useState(false)
-  const [displayIndex, setDisplayIndex] = useState(4)
+  const [displayIndex, setDisplayIndex] = useState(variants.length - 1)
 
   const handleChange = useCallback(
     (newIndex: number) => {
@@ -35,7 +50,7 @@ export default function BioSlider({ variants }: BioSliderProps) {
             fading ? styles.fadeOut : styles.fadeIn
           }`}
         >
-          {variants[displayIndex].text}
+          <BioText {...variants[displayIndex]} />
         </p>
       </div>
 

@@ -1,5 +1,7 @@
 export interface BioVariant {
   text: string
+  // Turns the first occurrence of `text` in the bio into a link.
+  link?: { text: string; href: string }
 }
 
 export interface LinkItem {
