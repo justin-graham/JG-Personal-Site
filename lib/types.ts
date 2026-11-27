@@ -52,4 +52,7 @@ export interface ReadingPage {
   title: string
   subtitle?: string
   html: string
+  // Set for writing imported from elsewhere: publish date (YYYY-MM-DD) and original URL.
+  date?: string
+  source?: string
 }

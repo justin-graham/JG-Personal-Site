@@ -22,6 +22,12 @@ export default function LinkList({ items }: LinkListProps) {
             <li key={link.slug} className={className}>
               {link.isHeader ? (
                 <span className={styles.headerText}>{link.title}</span>
+              ) : link.href?.startsWith('/') && link.href.endsWith('/') ? (
+                // GitHub Pages writing proxied by next.config.mjs: not a Next.js page, so do a full page load.
+                <a href={link.href}>
+                  {link.title}
+                  <span className={styles.arrow}>&rarr;</span>
+                </a>
               ) : link.href?.startsWith('/') ? (
                 <Link href={link.href}>
                   {link.title}

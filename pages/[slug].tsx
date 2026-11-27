@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import type { GetStaticPaths, GetStaticProps } from 'next'
-import { getReadingContent, getReadingSlugs } from '@/lib/content'
+import { getPage, getPageSlugs } from '@/lib/content'
 import type { ReadingPage } from '@/lib/types'
 import GlobalHeader from '@/components/GlobalHeader'
 import ReadingLayout from '@/components/ReadingLayout'
@@ -28,7 +28,7 @@ export default function Reading({ page }: ReadingPageProps) {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const slugs = getReadingSlugs()
+  const slugs = getPageSlugs()
   return {
     paths: slugs.map((slug) => ({ params: { slug } })),
     fallback: false,
@@ -38,6 +38,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 export const getStaticProps: GetStaticProps<ReadingPageProps> = async ({
   params,
 }) => {
-  const page = await getReadingContent(params!.slug as string)
+  const page = await getPage(params!.slug as string)
   return { props: { page } }
 }
