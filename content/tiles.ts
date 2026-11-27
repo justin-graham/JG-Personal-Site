@@ -57,6 +57,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.gleech.org/',
     title: 'Gleech',
     source: 'gleech.org',
+    previewSrc: '/link-art/gleech.svg',
   },
   {
     id: 'airfoil',
@@ -64,6 +65,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://ciechanow.ski/airfoil/',
     title: 'Airfoil',
     source: 'Bartosz Ciechanowski',
+    previewSrc: '/link-art/airfoil.svg',
   },
   {
     id: 'illustrated-transformer',
@@ -71,6 +73,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://jalammar.github.io/illustrated-transformer/',
     title: 'The Illustrated Transformer',
     source: 'Jay Alammar',
+    previewSrc: '/link-art/illustrated-transformer.svg',
   },
   {
     id: 'scaling-book',
@@ -78,6 +81,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://jax-ml.github.io/scaling-book/conclusion/',
     title: 'The Scaling Book',
     source: 'JAX ML',
+    previewSrc: '/link-art/scaling-book.svg',
   },
   {
     id: 'robotic-hand-wristband',
@@ -85,6 +89,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://news.mit.edu/2026/wristband-enables-wearers-control-robotic-hand-with-own-movements-0325',
     title: 'Wristband Control for Robotic Hands',
     source: 'MIT News',
+    previewSrc: '/link-art/robotic-hand-wristband.svg',
   },
   {
     id: 'decision-making',
@@ -92,6 +97,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.newyorker.com/magazine/2019/01/21/the-art-of-decision-making',
     title: 'The Art of Decision-Making',
     source: 'The New Yorker',
+    previewSrc: '/link-art/decision-making.svg',
   },
   {
     id: 'sky-blue',
@@ -99,6 +105,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://explainers.blog/posts/why-is-the-sky-blue/',
     title: 'Why Is the Sky Blue?',
     source: 'Explainers',
+    previewSrc: '/link-art/sky-blue.svg',
   },
   {
     id: 'nine-things',
@@ -106,6 +113,7 @@ const linkTiles: LinkTile[] = [
     url: 'http://edwardpackard.com/wp-content/uploads/2025/09/Nine-Things-I-Learned-in-Ninety-Years.pdf',
     title: 'Nine Things I Learned in Ninety Years',
     source: 'Edward Packard',
+    previewSrc: '/link-art/nine-things.svg',
   },
   {
     id: 'fast',
@@ -113,6 +121,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://patrickcollison.com/fast',
     title: 'Fast',
     source: 'Patrick Collison',
+    previewSrc: '/link-art/fast.svg',
   },
   {
     id: 'champion-rival',
@@ -120,6 +129,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://tombrady.com/posts/every-champion-needs-a-rival',
     title: 'Every Champion Needs a Rival',
     source: 'Tom Brady',
+    previewSrc: '/link-art/champion-rival.svg',
   },
   {
     id: 'gervais-principle',
@@ -127,6 +137,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.ribbonfarm.com/2009/10/07/the-gervais-principle-or-the-office-according-to-the-office/',
     title: 'The Gervais Principle',
     source: 'Ribbonfarm',
+    previewSrc: '/link-art/gervais-principle.svg',
   },
   {
     id: 'sauna',
@@ -134,6 +145,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://localmile.org/trumpkins-notes-on-building-a-sauna/',
     title: 'Notes on Building a Sauna',
     source: 'Local Mile',
+    previewSrc: '/link-art/sauna.svg',
   },
   {
     id: 'which-year',
@@ -141,6 +153,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://whichyr.com/',
     title: 'Which Year',
     source: 'Photo Year Guessing Game',
+    previewSrc: '/link-art/which-year.svg',
   },
   {
     id: 'cheese-tapping',
@@ -148,6 +161,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.cheeseprofessor.com/blog/cheese-wheel-tapping',
     title: 'Why Tap a Wheel of Cheese?',
     source: 'The Cheese Professor',
+    previewSrc: '/link-art/cheese-tapping.svg',
   },
   {
     id: 'cities-and-ambition',
@@ -155,6 +169,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.paulgraham.com/cities.html',
     title: 'Cities and Ambition',
     source: 'Paul Graham',
+    previewSrc: '/link-art/cities-and-ambition.svg',
   },
   {
     id: 'circle-animals',
@@ -162,6 +177,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.dorithegiant.com/2016/05/13-animals-made-from-13-circles.html',
     title: '13 Animals Made From 13 Circles',
     source: 'Dori the Giant',
+    previewSrc: '/link-art/circle-animals.svg',
   },
   {
     id: 'beautiful-physics-paragraph',
@@ -169,6 +185,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.reddit.com/r/explainlikeimfive/comments/ga39ic/eli5_can_someone_help_translate_whats_been_called/',
     title: 'The Most Beautiful Paragraph in Physics',
     source: 'Reddit ELI5',
+    previewSrc: '/link-art/beautiful-physics-paragraph.svg',
   },
   {
     id: 'oxman',
@@ -176,6 +193,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://oxman.com/',
     title: 'OXMAN',
     source: 'oxman.com',
+    previewSrc: '/link-art/oxman.svg',
   },
   {
     id: 'brain-food',
@@ -183,6 +201,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://www.forkingpaths.co/p/brain-food-590/comments',
     title: 'Comments - Brain Food',
     source: 'Brian Klaas',
+    previewSrc: '/link-art/brain-food.svg',
   },
   {
     id: 'predictions-scorecard',
@@ -190,6 +209,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://rodneybrooks.com/predictions-scorecard-2025-january-01/',
     title: 'Predictions Scorecard, 2025 January 01',
     source: 'Rodney Brooks',
+    previewSrc: '/link-art/predictions-scorecard.svg',
   },
   {
     id: 'google-platforms-rant',
@@ -197,6 +217,7 @@ const linkTiles: LinkTile[] = [
     url: 'https://gist.github.com/chitchcock/1281611',
     title: "Stevey's Google Platforms Rant",
     source: 'Steve Yegge',
+    previewSrc: '/link-art/google-platforms-rant.svg',
   },
   {
     id: 'cannot-spit-it-out',
@@ -204,6 +225,15 @@ const linkTiles: LinkTile[] = [
     url: 'https://tvtropes.org/pmwiki/pmwiki.php/Main/CannotSpitItOut',
     title: 'Cannot Spit It Out',
     source: 'TV Tropes',
+    previewSrc: '/link-art/cannot-spit-it-out.svg',
+  },
+  {
+    id: 'taste-for-makers',
+    kind: 'link',
+    url: 'https://paulgraham.com/taste.html',
+    title: 'Taste for Makers',
+    source: 'Paul Graham',
+    previewSrc: '/link-art/taste-for-makers.svg',
   },
 ]
 
@@ -235,6 +265,7 @@ const tileOrder = [
   'predictions-scorecard',
   'google-platforms-rant',
   'cannot-spit-it-out',
+  'taste-for-makers',
 ] as const
 
 const byId = new Map<string, TileItem>(

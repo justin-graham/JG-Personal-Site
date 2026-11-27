@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<filter id="crayon" x="-10%" y="-80%" width="120%" height="260%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 -1.5 1.6" result="t"/><feComposite in="t" in2="d" operator="in"/></filter>
+<filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand)">
+      <path d="M58,150 C90,130 140,128 170,140 C182,145 190,155 196,170 C190,180 178,183 170,176 C150,190 100,193 70,186 C55,180 50,162 58,150 Z"/>
+      <path d="M172,141 C162,120 136,124 138,145 C140,160 160,158 160,145"/>
+      <path d="M82,186 C80,210 78,230 76,252 M102,190 C104,212 106,232 108,252 M150,188 C146,210 143,230 140,252 M166,180 C170,205 173,228 176,252"/>
+      <circle cx="180" cy="158" r="2.5" fill="#1a1a1a" stroke="none"/><g transform="translate(400,0) scale(-1,1)">
+      <path d="M58,150 C90,130 140,128 170,140 C182,145 190,155 196,170 C190,180 178,183 170,176 C150,190 100,193 70,186 C55,180 50,162 58,150 Z"/>
+      <path d="M172,141 C162,120 136,124 138,145 C140,160 160,158 160,145"/>
+      <path d="M82,186 C80,210 78,230 76,252 M102,190 C104,212 106,232 108,252 M150,188 C146,210 143,230 140,252 M166,180 C170,205 173,228 176,252"/>
+      <circle cx="180" cy="158" r="2.5" fill="#1a1a1a" stroke="none"/></g><path d="M40,262 C104,249 296,250 360,262 C280,271 120,270 40,262 Z" fill="#1a1a1a" stroke="none" filter="url(#crayon)"/>
+</g>
+</svg>

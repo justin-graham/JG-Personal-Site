@@ -6,12 +6,6 @@ interface TilesSectionProps {
   tiles: TileItem[]
 }
 
-function getLinkPreviewSrc(url: string) {
-  return `https://api.microlink.io/?url=${encodeURIComponent(
-    url
-  )}&screenshot=true&meta=false&embed=screenshot.url`
-}
-
 export default function TilesSection({ tiles }: TilesSectionProps) {
   return (
     <section id="tiles" className={styles.section}>
@@ -75,8 +69,6 @@ export default function TilesSection({ tiles }: TilesSectionProps) {
           }
 
           if (tile.kind === 'link') {
-            const previewSrc = tile.previewSrc || getLinkPreviewSrc(tile.url)
-
             return (
               <a
                 key={tile.id}
@@ -86,21 +78,11 @@ export default function TilesSection({ tiles }: TilesSectionProps) {
                 className={`${styles.tile} ${styles.linkTile}`}
                 aria-label={`Open link: ${tile.title}`}
               >
-                <img
-                  src={previewSrc}
-                  alt=""
-                  className={styles.linkPreviewImage}
-                  loading="lazy"
-                  onError={(event) => {
-                    event.currentTarget.style.display = 'none'
-                  }}
-                />
-                <div className={styles.linkContent}>
-                  <span className={styles.linkSource}>{tile.source}</span>
-                  <div className={styles.linkText}>
-                    <h2 className={styles.linkTitle}>{tile.title}</h2>
-                  </div>
-                </div>
+                <span className={styles.linkSource}>{tile.source}</span>
+                {tile.previewSrc && (
+                  <img src={tile.previewSrc} alt="" className={styles.linkArt} loading="lazy" />
+                )}
+                <h2 className={styles.linkTitle}>{tile.title}</h2>
               </a>
             )
           }

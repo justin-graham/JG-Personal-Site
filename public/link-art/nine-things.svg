@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<filter id="crayon" x="-10%" y="-80%" width="120%" height="260%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 -1.5 1.6" result="t"/><feComposite in="t" in2="d" operator="in"/></filter>
+<filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand)">
+    <path d="M188,262 C194,228 184,200 194,170 M214,262 C208,232 214,204 205,170"/>
+    <path d="M194,170 C174,140 150,130 118,120 M150,130 C138,116 138,104 144,92"/>
+    <path d="M199,171 C200,140 195,110 186,80 M189,96 C200,86 210,80 224,78"/>
+    <path d="M205,170 C226,146 256,134 286,114 M252,137 C266,120 270,108 268,94"/>
+    <path d="M117,262 C151,249 253,250 287,262 C244.5,271 159.5,270 117,262 Z" fill="#1a1a1a" stroke="none" filter="url(#crayon)"/>
+</g>
+</svg>

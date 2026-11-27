@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<filter id="crayon" x="-10%" y="-80%" width="120%" height="260%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.07" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 -1.5 1.6" result="t"/><feComposite in="t" in2="d" operator="in"/></filter>
+<filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#hand)">
+    <path d="M140,136 L250,90 V210 L140,164 Z"/>
+    <path d="M140,136 L114,141 V159 L140,164"/>
+    <ellipse cx="250" cy="150" rx="13" ry="60"/>
+    <path d="M178,180 L172,222 H192 L196,172"/>
+    <path d="M286,112 C304,135 304,165 286,188 M310,92 C340,125 340,175 310,208"/>
+</g>
+</svg>
