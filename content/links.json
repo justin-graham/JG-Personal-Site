@@ -6,11 +6,6 @@
     "href": "/robotics_data_layer/"
   },
   {
-    "title": "Prompt and Circumstance",
-    "slug": "prompt-and-circumstance",
-    "href": "/prompt-and-circumstance/"
-  },
-  {
     "title": "Numbers Every Roboticist Should Know",
     "slug": "numbers-every-roboticist-should-know",
     "href": "/numbers-every-roboticist-should-know/"
@@ -19,6 +14,11 @@
     "title": "The Best Major League Baseball Players",
     "slug": "best-major-league-baseball-players",
     "href": "/the-best-major-league-baseball-players"
+  },
+  {
+    "title": "The Invisible Workforce",
+    "slug": "prompt-and-circumstance",
+    "href": "/prompt-and-circumstance/"
   },
   {
     "title": "30 for 30",
@@ -93,6 +93,5 @@
   { "title": "Almanack AI", "slug": "almanack-ai", "href": "https://almanackai.com" },
   { "title": "Tachi Protocol", "slug": "tachi-protocol", "href": "https://www.tachiprotocol.com" },
   { "title": "VolantUAS", "slug": "volant", "href": "/volant" },
-  { "title": "AF Baseball R&D", "slug": "af-baseball", "href": "https://ffwk.us" },
-  { "title": "Tieout", "slug": "tieout", "href": "https://www.tieoutlaw.com" }
+  { "title": "AF Baseball R&D", "slug": "af-baseball", "href": "https://ffwk.us" }
 ]
