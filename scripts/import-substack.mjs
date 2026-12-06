@@ -4,6 +4,8 @@
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 
 const PUBLICATION = 'https://semuta.substack.com'
+// Dates are the day a post went out in the author's time zone, not in UTC.
+const TIME_ZONE = 'America/Los_Angeles'
 const OUT_DIR = new URL('../content/writing/', import.meta.url)
 mkdirSync(OUT_DIR, { recursive: true })
 
@@ -103,7 +105,8 @@ for (const slug of slugs) {
   const frontmatter = [
     `title: ${JSON.stringify(post.title)}`,
     `subtitle: ${JSON.stringify(post.subtitle || '')}`,
-    `date: ${JSON.stringify(post.post_date.slice(0, 10))}`,
+    // en-CA writes dates as YYYY-MM-DD.
+    `date: ${JSON.stringify(new Date(post.post_date).toLocaleDateString('en-CA', { timeZone: TIME_ZONE }))}`,
     `source: ${JSON.stringify(post.canonical_url)}`,
   ].join('\n')
   writeFileSync(new URL(`${slug}.html`, OUT_DIR), `---\n${frontmatter}\n---\n${clean(post.body_html)}\n`)
