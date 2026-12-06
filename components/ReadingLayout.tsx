@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { canGoBackWithinSite } from '@/lib/navigation'
 import type { ReadingPage } from '@/lib/types'
 import styles from './ReadingLayout.module.css'
 
@@ -15,9 +17,20 @@ const formatDate = (date: string) =>
   })
 
 export default function ReadingLayout({ page }: ReadingLayoutProps) {
+  const router = useRouter()
+
   return (
     <article className={styles.container}>
-      <Link href="/#links" className={styles.back}>
+      <Link
+        href="/#links"
+        className={styles.back}
+        // Back to the spot the visitor came from; opened directly, go to the list of writing instead.
+        onClick={(e) => {
+          if (!canGoBackWithinSite()) return
+          e.preventDefault()
+          router.back()
+        }}
+      >
         &larr; Back
       </Link>
       <h1 className={styles.title}>{page.title}</h1>

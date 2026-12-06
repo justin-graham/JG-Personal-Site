@@ -9,6 +9,10 @@ const githubPages = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Going back returns to where the visitor was on the previous page, e.g. their spot in the homepage's lists.
+    scrollRestoration: true,
+  },
   // GitHub Pages load assets relative to their URL, so they need to keep the trailing slash.
   // middleware.ts adds the slash when it is missing.
   skipTrailingSlashRedirect: true,
