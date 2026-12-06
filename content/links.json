@@ -1,9 +1,9 @@
 [
   { "title": "Recent Writing", "slug": "recent-writing", "isHeader": true },
   {
-    "title": "Robotics Data Layer",
-    "slug": "robotics-data-layer",
-    "href": "/robotics_data_layer/"
+    "title": "80% is A Lot of Progress",
+    "slug": "80-is-a-lot-of-progress",
+    "href": "/80-is-a-lot-of-progress"
   },
   {
     "title": "Numbers Every Roboticist Should Know",
@@ -11,14 +11,9 @@
     "href": "/numbers-every-roboticist-should-know/"
   },
   {
-    "title": "The Best Major League Baseball Players",
+    "title": "The Best Major League Baseball Players Are Professional Gamblers",
     "slug": "best-major-league-baseball-players",
     "href": "/the-best-major-league-baseball-players"
-  },
-  {
-    "title": "The Invisible Workforce",
-    "slug": "prompt-and-circumstance",
-    "href": "/prompt-and-circumstance/"
   },
   {
     "title": "30 for 30",
@@ -31,7 +26,7 @@
     "href": "/ask-sweet-people-sourdough-questions"
   },
   {
-    "title": "Lessons from Year One as a College",
+    "title": "Lessons from Year One as a College Math Professor",
     "slug": "lessons-from-year-one-as-a-college",
     "href": "/lessons-from-year-one-as-a-college"
   },
@@ -41,7 +36,17 @@
     "href": "/actually-i-just-want-a-faster-horse"
   },
   {
-    "title": "I'm Thankful I Have Friends I Can",
+    "title": "Is Robotics Paying for Its Own Data Layer?",
+    "slug": "robotics-data-layer",
+    "href": "/robotics_data_layer/"
+  },
+  {
+    "title": "The Invisible Workforce",
+    "slug": "prompt-and-circumstance",
+    "href": "/prompt-and-circumstance/"
+  },
+  {
+    "title": "I'm Thankful I Have Friends I Can Talk Politics With",
     "slug": "im-thankful-i-have-friends-i-can",
     "href": "/im-thankful-i-have-friends-i-can"
   },
@@ -51,7 +56,7 @@
     "href": "/flashes-of-intuition"
   },
   {
-    "title": "Maxwell's Demon and the Art of Curating",
+    "title": "Maxwell's Demon and the Art of Curating Knowledge",
     "slug": "maxwells-demon-and-the-art-of-curating",
     "href": "/maxwells-demon-and-the-art-of-curating"
   },
@@ -61,7 +66,7 @@
     "href": "/fundamentals-of-the-prc"
   },
   {
-    "title": "Describe Coffee to Me the Flavor",
+    "title": "Describe Coffee to Me: The Flavor Wheel",
     "slug": "describe-coffee-to-me-the-flavor",
     "href": "/describe-coffee-to-me-the-flavor"
   },
