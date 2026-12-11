@@ -33,9 +33,11 @@ export default function ReadingLayout({ page }: ReadingLayoutProps) {
       >
         &larr; Back
       </Link>
-      <h1 className={styles.title}>{page.title}</h1>
-      {page.subtitle && <p className={styles.subtitle}>{page.subtitle}</p>}
-      {page.date && <p className={styles.date}>{formatDate(page.date)}</p>}
+      <header className={styles.header}>
+        <h1 className={styles.title}>{page.title}</h1>
+        {page.subtitle && <p className={styles.subtitle}>{page.subtitle}</p>}
+        {page.date && <p className={styles.date}>{formatDate(page.date)}</p>}
+      </header>
       <div
         className={page.source ? `${styles.body} ${styles.imported}` : styles.body}
         dangerouslySetInnerHTML={{ __html: page.html }}

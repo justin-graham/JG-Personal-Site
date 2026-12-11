@@ -12,7 +12,7 @@ subtitle: "Things I think about that I don't have answers to."
 162. If you woke up this morning having only the things you were thankful for yesterday, what would you have?
 
 160. A genie allows you to magically add one room to your house. The room must already exist somewhere in the world, and it can’t be something you’d normally find in a residential space. What room would you add?
-   - MoMA frequency spectrum immersive room.
+     - MoMA frequency spectrum immersive room.
 
 159. What’s the most fun thing you’re looking forward to?
 
@@ -39,23 +39,23 @@ subtitle: "Things I think about that I don't have answers to."
 139. What are you overemphasizing right now?
 
 138. What is the most obvious problem humans haven’t figured out a simple solution for?
-   - Potholes.
-   - 6 buns, 8 hot dog packs.
+     - Potholes.
+     - 6 buns, 8 hot dog packs.
 
 137. What has been the best phrase of your life so far?
 
 136. If you had to invest your entire life savings in one company, what would it be?
 
 134. You’ve been chosen to live in one of the first communities on Mars. Besides the essentials, what are you bringing?
-   - Bluetooth speaker.
+     - Bluetooth speaker.
 
 133. What can you do now that you couldn’t do one year ago?
 
 132. If we had to switch lives for a day, what would you be the most and least excited to do as me?
 
 131. If you could know the truth behind any secret or mystery, which would it be?
-   - Map of all secret passageways.
-   - What animals are thinking.
+     - Map of all secret passageways.
+     - What animals are thinking.
 
 130. Camping is only fun when…
 
@@ -68,8 +68,8 @@ subtitle: "Things I think about that I don't have answers to."
 124. What crazy contraption would you make to catch a criminal on the run?
 
 123. What is one thing you absolutely cannot do in society without someone else going first?
-   - Driving on the shoulder.
-   - Saying you don’t like watching sports.
+     - Driving on the shoulder.
+     - Saying you don’t like watching sports.
 
 122. Does history have an arc that bends towards justice?
 
@@ -122,7 +122,7 @@ subtitle: "Things I think about that I don't have answers to."
 88. Would Newton have the inner right to sacrifice a half-dozen people for the sake of humanity knowing his findings?
 
 87. What word would you invent that should be added to the dictionary?
-   - Freshterday (day old).
+    - Freshterday (day old).
 
 86. Is a secret still a secret if everyone knows individually, but preserved to everybody else as a secret?
 
@@ -133,12 +133,12 @@ subtitle: "Things I think about that I don't have answers to."
 82. Word association: people are; spotify; addicted; I love; sports; food…
 
 81. If you had a superpower, what would it be?
-   - Healing people, or luck.
+    - Healing people, or luck.
 
 80. What do you hope to be your last thought at the time of death?
 
 79. If you could be the first to do something, what would it be?
-   - Farm the first grape.
+    - Farm the first grape.
 
 78. What is the buoy to which you cling?
 
@@ -153,7 +153,7 @@ subtitle: "Things I think about that I don't have answers to."
 73. What decisions do you need to make and how can you speed up the timeline?
 
 72. Do you think in terms of emotions, actually feeling them, or emotional labels?
-   - I feel some type of way and then label it, which is why I get frustrated I can’t communicate it sometimes.
+    - I feel some type of way and then label it, which is why I get frustrated I can’t communicate it sometimes.
 
 71. How much do you think about the large hydrogen collider?
 
@@ -176,12 +176,12 @@ subtitle: "Things I think about that I don't have answers to."
 60. What if humans had more than three types of cone receptors in our retina?
 
 57. Are persistent and obstinate people actually behaving differently? Or are they doing the same thing, and we just label them later as persistent or obstinate depending on whether they turned out to be right or not?
-   - There is something annoying about the obstinate that's not simply due to being mistaken… they won't listen. The persistent are like boats whose engines can't be throttled back. The obstinate are like boats whose rudders can't be turned.
+    - There is something annoying about the obstinate that's not simply due to being mistaken… they won't listen. The persistent are like boats whose engines can't be throttled back. The obstinate are like boats whose rudders can't be turned.
 
 56. What are things that heal you but aren’t medicine?
-   - Sound of fire crackling at a campfire.
-   - Chugging ice cold water after a workout.
-   - Handfuls of ingredients to my mouth while I wait for dinner to finish.
+    - Sound of fire crackling at a campfire.
+    - Chugging ice cold water after a workout.
+    - Handfuls of ingredients to my mouth while I wait for dinner to finish.
 
 55. Finish the sentence: “the best summer day ends with…”
 
@@ -226,7 +226,7 @@ subtitle: "Things I think about that I don't have answers to."
 28. If a good CEO got to run your life for a day, what is the first thing they would eliminate?
 
 27. What is your personal recession indicator?
-   - When my friends start learning to sew or when steak night turns into chicken thighs.
+    - When my friends start learning to sew or when steak night turns into chicken thighs.
 
 26. Are you working on anything exciting recently?
 
