@@ -18,6 +18,8 @@ interface BaseTile {
   title: string
   // Who wrote or made it, shown under the title.
   author: string
+  // How big it is in the collage, where 1 is an ordinary size. Left out, it gets a random size around that.
+  scale?: number
 }
 
 export interface SpotifyTile extends BaseTile {

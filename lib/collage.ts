@@ -1,11 +1,13 @@
 // Scatters the links and playlists down the page like a loose masonry: varied sizes, slight tilts.
-// Positions are worked out at build time for each screen size, so a new item finds its own spot.
+// Positions are worked out at build time for each screen size, so a new item finds its own spot. Many
+// scatters are tried and the one with the fewest holes and the fewest things lined up in columns is
+// kept, so adding or resizing one item can move the others.
 // Units are percent of the collage's width, for both x and y, so a layout scales with the screen.
 import fs from 'node:fs'
 import path from 'node:path'
 import { IPOD_SIZE } from '@/components/Ipod'
 import { CAPTION } from '@/components/TilesSection'
-import type { CollageItem, CollageLayout, Screen, TileItem } from './types'
+import type { CollageItem, CollageLayout, Placement, Screen, TileItem } from './types'
 
 // minWidthPx is the narrowest collage each layout is drawn for, where captions take the most room: phone is a
 // 280px screen less padding, and tablet and desktop match the @container queries in TilesSection.module.css.
@@ -18,15 +20,26 @@ const screens: Record<Screen, { minWidthPx: number; base: number; min: number; m
 // Average width of a character in the caption's font, Inter.
 const CHAR_WIDTH = CAPTION.fontSize * 0.555
 
-// Tallest a picture can be, as a multiple of the screen's base width.
+// Tallest a picture with no scale of its own can be, as a multiple of the screen's base width.
 const MAX_HEIGHT = 1.6
+
+// How many scatters to try for each screen.
+const TRIES = 400
+
+// Two things stacked with their middles this close, in percent of the width, look like a column. Each such
+// pair counts against a scatter as much as this much extra height, as a multiple of the base width.
+const LINED_UP = 1.5
+const LINED_UP_COST = 0.15
 
 export function layoutCollage(tiles: TileItem[]): CollageLayout {
   const items = tiles.map((tile) => {
     const size = tile.kind === 'link' ? sizeOf(tile.art) : IPOD_SIZE
     return { tile, ...size, aspect: size.width / size.height }
   })
-  const placed = (Object.keys(screens) as Screen[]).map((screen) => [screen, scatter(items, screen)] as const)
+  const placed = (Object.keys(screens) as Screen[]).map((screen) => {
+    const tries = Array.from({ length: TRIES }, (_, i) => scatter(items, screen, i))
+    return [screen, tries.reduce((best, next) => (next.cost < best.cost ? next : best))] as const
+  })
   const byScreen = <T,>(pick: (layout: (typeof placed)[number][1]) => T) =>
     Object.fromEntries(placed.map(([screen, layout]) => [screen, pick(layout)])) as Record<Screen, T>
 
@@ -41,7 +54,7 @@ export function layoutCollage(tiles: TileItem[]): CollageLayout {
   }
 }
 
-function scatter(items: { tile: TileItem; aspect: number }[], screen: Screen) {
+function scatter(items: { tile: TileItem; aspect: number }[], screen: Screen, attempt: number) {
   const { minWidthPx, base, min, max, gap } = screens[screen]
   // Heights still to fill under each stretch of the width, left to right.
   let skyline = [{ x0: 0, x1: 100, y: 0 }]
@@ -49,11 +62,17 @@ function scatter(items: { tile: TileItem; aspect: number }[], screen: Screen) {
   const toUnits = (px: number) => px / (minWidthPx / 100)
 
   const places = items.map(({ tile, aspect }) => {
-    const random = seeded(`${tile.id}:${screen}`)
-    // Same picture area whatever its shape, then a random size so the collage isn't uniform. Tall, thin
-    // things are capped in height, and the item is never narrower than a readable caption.
-    const ideal = clamp(base * Math.sqrt(aspect) * (0.7 + 0.7 * random()), min, max)
-    const art = Math.min(ideal, MAX_HEIGHT * base * aspect)
+    // The size it aims for and its tilt belong to the item, so they're the same in every attempt. Its spot
+    // changes, and it may shrink a little to fit there.
+    const own = seeded(`${tile.id}:${screen}`)
+    const random = seeded(`${tile.id}:${screen}:${attempt}`)
+    // Same picture area whatever its shape, times its scale or a random one so the collage isn't uniform.
+    // The item is never narrower than a readable caption.
+    const usual = base * Math.sqrt(aspect)
+    const ideal = tile.scale
+      ? usual * tile.scale
+      : Math.min(clamp(usual * (0.7 + 0.7 * own()), min, max), MAX_HEIGHT * base * aspect)
+    const art = Math.min(ideal, 100 - gap)
     const box = Math.max(art, toUnits(CAPTION.minWidth))
 
     // Open stretches: each skyline step widened over its lower neighbours. Take the lowest one the item
@@ -65,28 +84,42 @@ function scatter(items: { tile: TileItem; aspect: number }[], screen: Screen) {
       while (b < skyline.length - 1 && skyline[b + 1].y <= s.y) b++
       return { x0: skyline[a].x0, x1: skyline[b].x1, y: s.y }
     })
-    const fits = runs.filter((r) => r.x1 - r.x0 >= Math.max(toUnits(CAPTION.minWidth), 0.8 * box))
+    const fits = runs.filter((r) => r.x1 - r.x0 - gap >= Math.max(toUnits(CAPTION.minWidth), 0.8 * box))
     const lowest = Math.min(...fits.map((r) => r.y))
     const near = fits.filter((r) => r.y <= lowest + gap)
     const run = near[Math.floor(random() * near.length)]
 
-    const w = Math.min(box, run.x1 - run.x0)
+    const room = run.x1 - run.x0 - gap
+    const w = Math.min(box, room)
     const artW = Math.min(art, w)
     const h = artW / aspect + toUnits(captionHeight(tile, (w / 100) * minWidthPx))
-    const x = run.x0 + random() * (run.x1 - run.x0 - w)
+    const x = run.x0 + gap / 2 + random() * (room - w)
     const y = run.y + random() * gap
-    skyline = raise(skyline, x, x + w, y + h + gap)
+    skyline = raise(skyline, x - gap / 2, x + w + gap / 2, y + h + gap)
     const tilt = tile.kind === 'link' ? 7 : 4
     return {
       x: round(x),
       y: round(y),
       w: round(w),
       a: round((artW / w) * 100),
-      r: round((random() * 2 - 1) * tilt),
+      r: round((own() * 2 - 1) * tilt),
     }
   })
 
-  return { height: round(Math.max(...skyline.map((s) => s.y))), places }
+  // A shorter collage has fewer holes inside it, and an even bottom edge has fewer below.
+  const height = Math.max(...skyline.map((s) => s.y))
+  const below = skyline.reduce((sum, s) => sum + ((height - s.y) * (s.x1 - s.x0)) / 100, 0)
+  return { height: round(height), cost: height + below + LINED_UP_COST * base * linedUp(places), places }
+}
+
+// How many things have the next one down in line with them.
+function linedUp(places: Placement[]) {
+  const middle = (p: Placement) => p.x + p.w / 2
+  return places.filter((p) => {
+    const under = places.filter((q) => q.y > p.y && q.x < middle(p) && q.x + q.w > middle(p))
+    const next = under.sort((a, b) => a.y - b.y)[0]
+    return next && Math.abs(middle(next) - middle(p)) < LINED_UP
+  }).length
 }
 
 // Sets the skyline to height y between x0 and x1.

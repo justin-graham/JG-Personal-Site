@@ -54,20 +54,23 @@
   height: auto;
   margin: 0 auto;
   rotate: calc(var(--r) * 1deg);
-  transition: rotate 0.3s ease, scale 0.3s ease;
+  transition: rotate 0.3s ease, scale 0.3s ease, translate 0.3s ease;
 }
 
-/* Only where there's a pointer to hover with: after a tap on a phone, :hover would stick. */
+/* Grows upwards, clear of its caption. Only where there's a pointer to hover with: after a tap on a phone,
+   :hover would stick. */
 @media (hover: hover) {
   .thing:hover .art {
     rotate: 0deg;
     scale: 1.06;
+    translate: 0 -3%;
   }
 }
 
 .thing:focus-visible .art {
   rotate: 0deg;
   scale: 1.06;
+  translate: 0 -3%;
 }
 
 /* Sizes come from CAPTION in TilesSection.tsx; lib/collage.ts leaves room for text this size. */
@@ -81,6 +84,7 @@
 
 .title {
   display: block;
+  text-wrap: balance;
   color: var(--color-text);
 }
 
