@@ -14,7 +14,7 @@ export default function HeroSection() {
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/matisse.png"
+          src="/matisse.avif"
           className={styles.character}
           alt=""
           aria-hidden="true"

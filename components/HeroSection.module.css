@@ -28,12 +28,19 @@
   position: absolute;
   left: 50%;
   bottom: -35vh;
-  transform: translateX(-50%);
-  height: clamp(275px, 65vh, 625px);
-  width: auto;
-  max-width: none;
+  transform: translate(-50%, -74%);
+  width: clamp(220px, 52vh, 500px);
   z-index: 2;
   pointer-events: none;
+}
+
+/* On upright screens the arms run just under the letters, so both lines can be read. */
+@media (orientation: portrait) {
+  .character {
+    top: 100%;
+    bottom: auto;
+    transform: translate(-50%, -15%);
+  }
 }
 
 .divider {
