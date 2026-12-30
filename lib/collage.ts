@@ -24,7 +24,7 @@ const CHAR_WIDTH = CAPTION.fontSize * 0.555
 const MAX_HEIGHT = 1.6
 
 // How many scatters to try for each screen.
-const TRIES = 400
+const TRIES = 4000
 
 // Two things stacked with their middles this close, in percent of the width, look like a column. Each such
 // pair counts against a scatter as much as this much extra height, as a multiple of the base width.

@@ -19,7 +19,7 @@ const tiles: TileItem[] = [
     title: 'The Illustrated Transformer',
     author: 'Jay Alammar',
     art: '/collage/illustrated-transformer.avif',
-    scale: 0.6,
+    scale: 0.99,
   },
   {
     id: 'scaling-book',
@@ -72,7 +72,7 @@ const tiles: TileItem[] = [
     title: 'Wristband enables wearers to control a robotic hand',
     author: 'Jennifer Chu',
     art: '/collage/robotic-hand-wristband.avif',
-    scale: 1.3,
+    scale: 1.45,
   },
   {
     id: 'sky-blue',
@@ -99,7 +99,7 @@ const tiles: TileItem[] = [
     title: 'Every Champion Needs a Rival',
     author: 'Tom Brady',
     art: '/collage/champion-rival.avif',
-    scale: 1.3,
+    scale: 1.49,
   },
   {
     id: 'sauna',
@@ -134,7 +134,7 @@ const tiles: TileItem[] = [
     title: "Stevey's Google Platforms Rant",
     author: 'Steve Yegge',
     art: '/collage/google-platforms-rant.avif',
-    scale: 0.7,
+    scale: 1.03,
   },
   {
     id: 'cannot-spit-it-out',
@@ -143,7 +143,7 @@ const tiles: TileItem[] = [
     title: 'Cannot Spit It Out',
     author: 'TV Tropes',
     art: '/collage/cannot-spit-it-out.avif',
-    scale: 0.5,
+    scale: 1.16,
   },
   {
     id: 'beautiful-physics-paragraph',
@@ -161,7 +161,7 @@ const tiles: TileItem[] = [
     title: 'The Gervais Principle',
     author: 'Venkatesh Rao',
     art: '/collage/gervais-principle.avif',
-    scale: 0.95,
+    scale: 1.17,
   },
   {
     id: 'taste-for-makers',
@@ -170,7 +170,7 @@ const tiles: TileItem[] = [
     title: 'Taste for Makers',
     author: 'Paul Graham',
     art: '/collage/taste-for-makers.avif',
-    scale: 0.75,
+    scale: 1.04,
   },
   {
     id: 'which-year',
@@ -197,7 +197,7 @@ const tiles: TileItem[] = [
     title: 'Fast',
     author: 'Patrick Collison',
     art: '/collage/fast.avif',
-    scale: 1.4,
+    scale: 1.57,
   },
   {
     id: 'p3',
@@ -223,7 +223,7 @@ const tiles: TileItem[] = [
     title: 'Why Tap a Wheel of Cheese?',
     author: 'Kristine Jannuzzi',
     art: '/collage/cheese-tapping.avif',
-    scale: 1.2,
+    scale: 1.34,
   },
   {
     id: 'predictions-scorecard',
