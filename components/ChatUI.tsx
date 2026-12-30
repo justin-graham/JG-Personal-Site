@@ -45,7 +45,7 @@ export default function ChatUI() {
         setTimeout(() => {
           setMessages((prev) => [
             ...prev,
-            { text: "recieved, now go get some sun on your skin!", from: 'justin' },
+            { text: "received, now go get some sun on your skin!", from: 'justin' },
           ])
         }, 1500)
       } else {
@@ -70,7 +70,7 @@ export default function ChatUI() {
       <div>
         <div className={styles.phone}>
           <div className={styles.chatHeader}>
-            <div className={styles.chatAvatar}>JG</div>
+            <img src="/justin.avif" alt="" width={40} height={40} className={styles.chatAvatar} />
             <div className={styles.chatName}>Justin Graham</div>
           </div>
           <div className={styles.messages}>
