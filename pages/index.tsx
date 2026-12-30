@@ -20,7 +20,7 @@ export default function Home({ collage }: { collage: CollageLayout }) {
         <title>Justin Graham</title>
         <meta
           name="description"
-          content="Justin Graham's Master Plan — builder, thinker, perpetually curious."
+          content="Justin Graham's Master Notes — builder, thinker, perpetually curious."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
