@@ -1,5 +1,5 @@
 [
-  { "title": "Recent Writing", "slug": "recent-writing", "isHeader": true },
+  { "title": "Writing", "slug": "writing", "isHeader": true },
   {
     "title": "80% is A Lot of Progress",
     "slug": "80-is-a-lot-of-progress",
@@ -81,6 +81,11 @@
   { "title": "Word Study", "slug": "word-study" },
   { "title": "Projects", "slug": "projects", "isHeader": true, "spaceBefore": true },
   {
+    "title": "Do You Hear What I Hear",
+    "slug": "do-you-hear-what-i-hear",
+    "href": "https://doyouhearwhatihear.app"
+  },
+  {
     "title": "Valentine",
     "slug": "valentine",
     "href": "https://justin-graham.github.io/valentine/"
@@ -93,5 +98,5 @@
   { "title": "Almanack AI", "slug": "almanack-ai", "href": "https://almanackai.com" },
   { "title": "Tachi Protocol", "slug": "tachi-protocol", "href": "https://www.tachiprotocol.com" },
   { "title": "VolantUAS", "slug": "volant", "href": "/volant" },
-  { "title": "AF Baseball R&D", "slug": "af-baseball", "href": "https://ffwk.us" }
+  { "title": "AF Baseball R&D", "slug": "af-baseball", "href": "https://afbaseball.vercel.app" }
 ]
