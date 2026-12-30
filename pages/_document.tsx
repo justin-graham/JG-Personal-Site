@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <link rel="icon" href="/jg.png" />
+        <link rel="icon" type="image/png" href="/jg-icon.png" />
       </Head>
       <body>
         <Main />
