@@ -1,6 +1,11 @@
 [
   { "title": "Writing", "slug": "writing", "isHeader": true },
   {
+    "title": "AI Stillsuits",
+    "slug": "ai-stillsuits",
+    "href": "/ai-stillsuits"
+  },
+  {
     "title": "80% is A Lot of Progress",
     "slug": "80-is-a-lot-of-progress",
     "href": "/80-is-a-lot-of-progress"
